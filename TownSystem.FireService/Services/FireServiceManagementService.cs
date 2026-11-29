@@ -124,6 +124,46 @@ public sealed class FireServiceManagementService
         return true;
     }
 
+    public bool TryMoveTeamToStation(
+    EntityId teamId,
+    EntityId targetStationId)
+    {
+        if (!_teams.TryGetValue(teamId, out RescueTeam? team))
+            return false;
+
+        if (!_stations.TryGetValue(
+                targetStationId,
+                out FireStation? targetStation))
+            return false;
+
+        // Нельзя перемещать команду во время выезда.
+        if (team.Status != RescueTeamStatus.Available)
+            return false;
+
+        // Команда уже находится на этой станции.
+        if (team.StationId == targetStationId)
+            return true;
+
+        if (!targetStation.IsOperational)
+            return false;
+
+        // Проверяем свободную вместимость целевой станции.
+        long currentMembers = _teams.Values
+            .Where(existingTeam =>
+                existingTeam.Id != teamId &&
+                existingTeam.StationId == targetStationId)
+            .Sum(existingTeam => existingTeam.Members.Count);
+
+        if (currentMembers + team.Members.Count > targetStation.Capacity)
+            return false;
+
+        if (!team.TryUnassignFromStation())
+            return false;
+
+        team.AssignToStation(targetStationId);
+
+        return true;
+    }
     public bool TryAddFirefighterToTeam(
     EntityId teamId,
     Firefighter firefighter)
