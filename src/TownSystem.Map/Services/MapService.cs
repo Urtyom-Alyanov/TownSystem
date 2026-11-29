@@ -88,7 +88,7 @@ public sealed class MapService : IMapService
             NaturalResource.Copper => ItemType.CopperOre,
             NaturalResource.Oil => ItemType.Oil,
             NaturalResource.Gas => ItemType.Gas,
-            NaturalResource.Coal => new ItemType("coal"),
+            NaturalResource.Coal => ItemType.Coal,
             NaturalResource.Wood => ItemType.Wood,
             _ => throw new ArgumentOutOfRangeException(nameof(resource))
         };

@@ -1,4 +1,5 @@
 using TownSystem.Map.Terrains;
+using PlacementKind = TownSystem.SharedLib.Contracts.PlacementKind;
 
 namespace TownSystem.Map.Models;
 

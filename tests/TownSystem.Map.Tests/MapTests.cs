@@ -2,6 +2,7 @@ using NUnit.Framework;
 
 using TownSystem.Map.Models;
 using TownSystem.Map.Terrains;
+using PlacementKind = TownSystem.SharedLib.Contracts.PlacementKind;
 
 namespace TownSystem.Map.Tests;
 
