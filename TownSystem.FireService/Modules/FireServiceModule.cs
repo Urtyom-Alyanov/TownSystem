@@ -10,7 +10,10 @@ using TownSystem.SharedLib.Simulation;
 
 namespace TownSystem.FireService.Modules;
 
-public sealed class FireServiceModule : ISimulationModule, ISaveable
+public sealed class FireServiceModule :
+    ISimulationModule,
+    ISaveable,
+    IFireServiceDispatchService
 {
     private IWorld? _world;
     private FireServiceManagementService? _service;
@@ -44,6 +47,7 @@ public sealed class FireServiceModule : ISimulationModule, ISaveable
         _service = new FireServiceManagementService();
 
         world.RegisterService<IFireServiceManagementService>(_service);
+        world.RegisterService<IFireServiceDispatchService>(this);
 
         _reportedSubscription =
             world.Events.Subscribe<EmergencyReported>(
@@ -80,6 +84,21 @@ public sealed class FireServiceModule : ISimulationModule, ISaveable
     public void Tick(TickContext context)
     {
         DispatchPendingEmergencies();
+    }
+
+    public IReadOnlyDictionary<Guid, EntityId> ActiveAssignments =>
+    new Dictionary<Guid, EntityId>(_emergencyTeams);
+
+    public IReadOnlyCollection<Guid> PendingEmergencyIds =>
+        _pendingEmergencyIds.ToArray();
+
+    public bool TryGetAssignedTeam(
+        Guid emergencyId,
+        out EntityId teamId)
+    {
+        return _emergencyTeams.TryGetValue(
+            emergencyId,
+            out teamId);
     }
 
     /// <summary>
