@@ -16,6 +16,7 @@ public sealed class FireServiceModule : ISimulationModule, ISaveable
     private FireServiceManagementService? _service;
     private IDisposable? _buildingRemovedSubscription;
     private readonly Dictionary<Guid, EntityId> _emergencyTeams = new();
+    private IEmergencyManagementService? _emergencyManagementService;
 
     private readonly PriorityQueue<
         EmergencyReported,
@@ -71,6 +72,9 @@ public sealed class FireServiceModule : ISimulationModule, ISaveable
             _world.GetService<IBuildingRegistry>();
 
         _service.SetBuildingRegistry(registry);
+
+        _emergencyManagementService =
+            _world.GetService<IEmergencyManagementService>();
     }
 
     public void Tick(TickContext context)
@@ -426,7 +430,8 @@ public sealed class FireServiceModule : ISimulationModule, ISaveable
     /// </summary>
     private void DispatchPendingEmergencies()
     {
-        if (_service is null)
+        if (_service is null ||
+            _emergencyManagementService is null)
             return;
 
         while (_pendingEmergencies.Count > 0)
@@ -470,6 +475,20 @@ public sealed class FireServiceModule : ISimulationModule, ISaveable
             // Нет свободных команд — оставляем вызов в очереди.
             if (selectedTeam is null)
                 return;
+
+            // Переводим происшествие в обработку после назначения команды.
+            if (!_emergencyManagementService.StartResponse(
+                    new EntityId(emergency.EmergencyId)))
+            {
+                // Если происшествие уже нельзя обрабатывать,
+                // освобождаем команду и убираем устаревший вызов.
+                _service.ReleaseTeam(selectedTeam.Id);
+
+                _pendingEmergencies.Dequeue();
+                _pendingEmergencyIds.Remove(emergency.EmergencyId);
+
+                continue;
+            }
 
             _pendingEmergencies.Dequeue();
             _pendingEmergencyIds.Remove(emergency.EmergencyId);
