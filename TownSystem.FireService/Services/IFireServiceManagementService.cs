@@ -83,6 +83,32 @@ public interface IFireServiceManagementService
         EntityId teamId,
         EntityId firefighterId);
 
+
+    /// <summary>
+    /// Возвращает команды, закреплённые за станцией.
+    /// </summary>
+    IReadOnlyCollection<RescueTeam> GetTeamsAtStation(EntityId stationId);
+
+    /// <summary>
+    /// Возвращает всех пожарных, закреплённых за станцией.
+    /// </summary>
+    IReadOnlyCollection<Firefighter> GetFirefightersAtStation(EntityId stationId);
+
+    /// <summary>
+    /// Находит пожарного по идентификатору.
+    /// </summary>
+    Firefighter? FindFirefighter(EntityId firefighterId);
+
+    /// <summary>
+    /// Находит команду, в которой состоит пожарный.
+    /// </summary>
+    RescueTeam? FindTeamForFirefighter(EntityId firefighterId);
+
+    /// <summary>
+    /// Возвращает сводную информацию о состоянии станции.
+    /// </summary>
+    FireStationOverview? GetStationOverview(EntityId stationId);
+
     /// <summary>
     /// Находит пожарную станцию.
     /// </summary>

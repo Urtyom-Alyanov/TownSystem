@@ -402,6 +402,73 @@ public sealed class FireServiceManagementService
         }
     }
 
+
+    public IReadOnlyCollection<RescueTeam> GetTeamsAtStation(
+        EntityId stationId)
+    {
+        if (!_stations.ContainsKey(stationId))
+            return Array.Empty<RescueTeam>();
+
+        return _teams.Values
+            .Where(team => team.StationId == stationId)
+            .ToArray();
+    }
+
+    public IReadOnlyCollection<Firefighter> GetFirefightersAtStation(
+        EntityId stationId)
+    {
+        return GetTeamsAtStation(stationId)
+            .SelectMany(team => team.Members)
+            .ToArray();
+    }
+
+    public Firefighter? FindFirefighter(EntityId firefighterId)
+    {
+        return _teams.Values
+            .SelectMany(team => team.Members)
+            .FirstOrDefault(member => member.Id == firefighterId);
+    }
+
+    public RescueTeam? FindTeamForFirefighter(EntityId firefighterId)
+    {
+        return _teams.Values.FirstOrDefault(
+            team => team.Members.Any(
+                member => member.Id == firefighterId));
+    }
+
+    public FireStationOverview? GetStationOverview(EntityId stationId)
+    {
+        if (!_stations.TryGetValue(stationId, out FireStation? station))
+            return null;
+
+        RescueTeam[] teams = GetTeamsAtStation(stationId).ToArray();
+
+        int firefighterCount = teams.Sum(team => team.Members.Count);
+
+        bool isOperational = station.IsOperational;
+
+        int availableTeamCount = isOperational
+            ? teams.Count(team => team.IsAvailable)
+            : 0;
+
+        int availableFirefighterCount = isOperational
+            ? teams.Sum(team => team.AvailableMemberCount)
+            : 0;
+
+        long freeCapacity = Math.Max(
+            0L,
+            (long)station.Capacity - firefighterCount);
+
+        return new FireStationOverview(
+            station,
+            teams.Length,
+            firefighterCount,
+            availableTeamCount,
+            availableFirefighterCount,
+            freeCapacity,
+            isOperational);
+    }
+
     public FireStation? FindStation(EntityId id)
     {
         return _stations.GetValueOrDefault(id);
