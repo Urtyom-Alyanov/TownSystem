@@ -25,6 +25,11 @@ public interface IFireServiceManagementService
     bool TryRegisterStation(FireStation station);
 
     /// <summary>
+    /// Удаляет пожарную станцию из общего реестра зданий.
+    /// </summary>
+    bool TryRemoveStation(EntityId stationId);
+
+    /// <summary>
     /// Закрепляет команду за пожарной станцией.
     /// </summary>
     bool TryAssignTeam(EntityId stationId, RescueTeam team);

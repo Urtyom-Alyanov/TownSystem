@@ -54,6 +54,18 @@ public sealed class FireServiceManagementService
         _stations.Add(station.Id, station);
         return true;
     }
+
+    public bool TryRemoveStation(EntityId stationId)
+    {
+        if (!_stations.ContainsKey(stationId) ||
+            _buildingRegistry is null)
+        {
+            return false;
+        }
+
+        return _buildingRegistry.Remove(stationId);
+    }
+
     public bool ApplyStationDamage(EntityId stationId, double amount)
     {
         if (!_stations.TryGetValue(stationId, out FireStation? station))
