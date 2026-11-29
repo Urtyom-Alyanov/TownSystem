@@ -30,6 +30,11 @@ public interface IFireServiceManagementService
     bool TryAssignTeam(EntityId stationId, RescueTeam team);
 
     /// <summary>
+    /// Удаляет пожарную команду, если она не находится на выезде.
+    /// </summary>
+    bool TryRemoveTeam(EntityId teamId);
+
+    /// <summary>
     /// Отправляет свободную команду на происшествие.
     /// </summary>
     bool TryDispatchTeam(EntityId teamId);

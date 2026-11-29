@@ -234,6 +234,17 @@ public sealed class FireServiceManagementService
         return true;
     }
 
+    public bool TryRemoveTeam(EntityId teamId)
+    {
+        if (!_teams.TryGetValue(teamId, out RescueTeam? team))
+            return false;
+
+        if (!team.TryUnassignFromStation())
+            return false;
+
+        return _teams.Remove(teamId);
+    }
+
     /// <summary>
     /// Восстанавливает станции и команды из сохранения.
     /// Существующие станции заменяются восстановленными через общий реестр зданий.
