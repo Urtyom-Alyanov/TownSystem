@@ -79,6 +79,37 @@ public sealed class MapService : IMapService
         return deposit?.Extract(amount) ?? 0;
     }
 
+    // Проверяем, можно ли поставить объект на весь участок сразу
+    public bool CanPlaceArea(uint x, uint y, uint width, uint height, PlacementKind kind)
+    {
+        return IsAreaInside(x, y, width, height)
+            && map.CanPlaceArea((int)x, (int)y, (int)width, (int)height, kind);
+    }
+
+    // Занимаем участок целиком или не трогаем вообще
+    public bool TryOccupyArea(uint x, uint y, uint width, uint height, PlacementKind kind)
+    {
+        return IsAreaInside(x, y, width, height)
+            && map.TryOccupyArea((int)x, (int)y, (int)width, (int)height, kind);
+    }
+
+    // Освобождаем участок, неверные координаты считаем ошибкой вызывающего кода
+    public void ReleaseArea(uint x, uint y, uint width, uint height)
+    {
+        if (!IsAreaInside(x, y, width, height))
+            throw new ArgumentOutOfRangeException(nameof(x), "Участок выходит за границы карты");
+
+        map.ReleaseArea((int)x, (int)y, (int)width, (int)height);
+    }
+
+    // Участок должен иметь размер и целиком лежать на карте, считаем в uint без переполнения
+    private bool IsAreaInside(uint x, uint y, uint width, uint height)
+    {
+        return width > 0 && height > 0
+            && x < Width && y < Height
+            && width <= Width - x && height <= Height - y;
+    }
+
     // Подбираем общий код сырья для каждого ресурса карты
     private static ItemType GetItemType(NaturalResource resource)
     {

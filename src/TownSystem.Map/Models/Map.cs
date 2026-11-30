@@ -103,6 +103,21 @@ public class Map
         return true;
     }
 
+    // Снимаем занятость с участка, например когда здание снесли
+    public void ReleaseArea(int x, int y, int width, int height)
+    {
+        if (!IsInside(x, y) || width <= 0 || height <= 0 || width > Width - x || height > Height - y)
+            throw new ArgumentOutOfRangeException(nameof(x), "Участок выходит за границы карты");
+
+        for (int row = y; row < y + height; row++)
+        {
+            for (int column = x; column < x + width; column++)
+            {
+                cells[column, row].Release();
+            }
+        }
+    }
+
     public MapCell this[int x, int y]
     {
         get { return GetCell(x, y); }
