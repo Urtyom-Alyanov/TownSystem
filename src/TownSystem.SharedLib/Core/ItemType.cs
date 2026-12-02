@@ -14,6 +14,7 @@ public readonly record struct ItemType(string Code)
     public static readonly ItemType Oil = new("oil");
     public static readonly ItemType Gas = new("gas");
     public static readonly ItemType Wood = new("wood");
+    public static readonly ItemType Coal = new("coal");
 
     // Материалы (переработка)
     public static readonly ItemType Steel = new("steel");
