@@ -118,4 +118,9 @@ public interface IFireServiceManagementService
     /// Находит пожарную команду.
     /// </summary>
     RescueTeam? FindTeam(EntityId id);
+
+    /// <summary>
+    /// Возвращает общую статистику пожарной службы.
+    /// </summary>
+    FireServiceOverview GetServiceOverview();
 }

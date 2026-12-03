@@ -469,6 +469,56 @@ public sealed class FireServiceManagementService
             isOperational);
     }
 
+
+    public FireServiceOverview GetServiceOverview()
+    {
+        FireStation[] stations = _stations.Values.ToArray();
+        RescueTeam[] teams = _teams.Values.ToArray();
+
+        Firefighter[] firefighters = teams
+            .SelectMany(team => team.Members)
+            .ToArray();
+
+        int operationalStationCount = stations.Count(
+            station => station.IsOperational);
+
+        int availableTeamCount = teams.Count(team =>
+            team.IsAvailable &&
+            team.StationId is EntityId stationId &&
+            _stations.TryGetValue(stationId, out FireStation? station) &&
+            station.IsOperational);
+
+        int dispatchedTeamCount = teams.Count(
+            team => team.Status == RescueTeamStatus.Dispatched);
+
+        long totalCapacity = stations.Sum(
+            station => (long)station.Capacity);
+
+        long occupiedCapacity = teams
+            .Where(team =>
+                team.StationId is EntityId stationId &&
+                _stations.ContainsKey(stationId))
+            .Sum(team => (long)team.Members.Count);
+
+        long freeCapacity = Math.Max(
+            0L,
+            totalCapacity - occupiedCapacity);
+
+        return new FireServiceOverview(
+            stations.Length,
+            operationalStationCount,
+            teams.Length,
+            availableTeamCount,
+            dispatchedTeamCount,
+            firefighters.Length,
+            firefighters.Count(firefighter => firefighter.IsOnDuty),
+            firefighters.Count(firefighter => firefighter.IsAvailable),
+            totalCapacity,
+            occupiedCapacity,
+            freeCapacity);
+    }
+
+
     public FireStation? FindStation(EntityId id)
     {
         return _stations.GetValueOrDefault(id);
