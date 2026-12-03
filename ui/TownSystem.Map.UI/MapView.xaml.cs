@@ -21,6 +21,7 @@ public partial class MapView : UserControl
     private double fillScale = 1;
     private bool showWholeMap;
     private bool showLabels;
+    public event Action<int, int>? CellSelected;
     private Pen? reliefPen;
     private MouseButton? dragButton;
     private bool dragging;
@@ -284,7 +285,10 @@ public partial class MapView : UserControl
         {
             MapCellViewModel? cell = CellAt(e.GetPosition(MapSurface));
             if (cell != null)
+            {
                 model.SelectCellCommand.Execute(cell);
+                CellSelected?.Invoke(cell.X, cell.Y);
+            }
         }
 
         dragButton = null;
