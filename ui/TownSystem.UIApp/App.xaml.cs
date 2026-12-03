@@ -1,13 +1,13 @@
 ﻿using System.Windows;
 
-using TownSystem.HR;
-using TownSystem.HR.UI;
 using TownSystem.Education;
 using TownSystem.Education.UI;
+using TownSystem.HR;
+using TownSystem.HR.UI;
 using TownSystem.Map.Services;
 using TownSystem.Map.UI;
-using TownSystem.SharedLib.Simulation;
 using TownSystem.SharedLib.Contracts; // <-- Добавь это
+using TownSystem.SharedLib.Simulation;
 using TownSystem.UILib.Modules;
 
 namespace TownSystem.UIApp;

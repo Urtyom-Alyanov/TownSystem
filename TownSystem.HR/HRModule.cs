@@ -3,9 +3,9 @@
 using TownSystem.HR.Models;
 using TownSystem.HR.Services;
 using TownSystem.SharedLib.Contracts;
+using TownSystem.SharedLib.Core;
 using TownSystem.SharedLib.Persistence;
 using TownSystem.SharedLib.Simulation;
-using TownSystem.SharedLib.Core;
 
 namespace TownSystem.HR;
 
