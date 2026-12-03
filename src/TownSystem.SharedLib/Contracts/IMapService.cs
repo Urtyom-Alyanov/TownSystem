@@ -55,4 +55,29 @@ public interface IMapService
     /// </summary>
     /// <returns>Cколько реально извлечено</returns>
     double Extract(uint x, uint y, double amount);
+
+    /// <summary>
+    /// Можно ли разместить объект на всём прямоугольнике клеток (местность подходит и клетки свободны).
+    /// Ничего не занимает: удобно для подсветки и проверки перед постройкой.
+    /// </summary>
+    /// <param name="x">Столбец левой клетки</param>
+    /// <param name="y">Строка верхней клетки</param>
+    /// <param name="width">Ширина в клетках (больше нуля)</param>
+    /// <param name="height">Высота в клетках (больше нуля)</param>
+    /// <param name="kind">Что размещаем</param>
+    /// <returns>false, если участок выходит за карту или хотя бы одна клетка не подходит</returns>
+    bool CanPlaceArea(uint x, uint y, uint width, uint height, PlacementKind kind);
+
+    /// <summary>
+    /// Занимает прямоугольник клеток целиком или не занимает ничего. Единственный источник правды
+    /// о занятости клеток: здания, дороги, порты и добыча занимают место только через этот метод.
+    /// </summary>
+    /// <returns>true, если участок занят; false, если он не подошёл (ничего не изменено)</returns>
+    bool TryOccupyArea(uint x, uint y, uint width, uint height, PlacementKind kind);
+
+    /// <summary>
+    /// Освобождает прямоугольник клеток (снос здания, разбор дороги).
+    /// </summary>
+    /// <exception cref="ArgumentOutOfRangeException">Участок выходит за карту или имеет нулевой размер</exception>
+    void ReleaseArea(uint x, uint y, uint width, uint height);
 }
