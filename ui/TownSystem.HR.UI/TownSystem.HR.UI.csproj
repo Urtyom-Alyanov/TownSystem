@@ -9,8 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\TownSystem.HR\TownSystem.HR.csproj" />
-    <ProjectReference Include="..\ui\TownSystem.UILib\TownSystem.UILib.csproj" />
+    <ProjectReference Include="..\..\src\TownSystem.HR\TownSystem.HR.csproj" />
+    <ProjectReference Include="..\TownSystem.UILib\TownSystem.UILib.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -17,7 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\TownSystem.HR\TownSystem.HR.csproj" />
+    <ProjectReference Include="..\..\src\TownSystem.HR\TownSystem.HR.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -17,7 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\TownSystem.Education\TownSystem.Education.csproj" />
+    <ProjectReference Include="..\..\src\TownSystem.Education\TownSystem.Education.csproj" />
   </ItemGroup>
 
   <ItemGroup>
