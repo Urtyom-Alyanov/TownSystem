@@ -7,19 +7,16 @@ using System.Windows.Threading;
 
 using TownSystem.FireService.Development;
 using TownSystem.FireService.Events;
+using TownSystem.FireService.Models;
 using TownSystem.FireService.Modules;
 using TownSystem.FireService.Services;
-using TownSystem.FireService.Models;
-
 using TownSystem.Map.Services;
 using TownSystem.Map.UI.ViewModels;
-
+using TownSystem.Map.UI.Views;
 using TownSystem.SharedLib.Contracts;
 using TownSystem.SharedLib.Emergencies;
 using TownSystem.SharedLib.Events;
 using TownSystem.SharedLib.Simulation;
-
-using TownSystem.Map.UI.Views;
 
 namespace TownSystem.Map.UI;
 

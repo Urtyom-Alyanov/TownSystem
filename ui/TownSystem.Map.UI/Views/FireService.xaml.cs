@@ -4,12 +4,11 @@ using System.Windows.Controls;
 
 using TownSystem.FireService.Models;
 using TownSystem.FireService.Services;
-
 using TownSystem.Map.Models;
-using TownSystem.SharedLib.Events;
 using TownSystem.SharedLib.Contracts;
 using TownSystem.SharedLib.Core;
 using TownSystem.SharedLib.Emergencies;
+using TownSystem.SharedLib.Events;
 
 using MapModel = TownSystem.Map.Models.Map;
 

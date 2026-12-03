@@ -1,8 +1,8 @@
 ﻿
+using TownSystem.FireService.Events;
 using TownSystem.FireService.Models;
 using TownSystem.SharedLib.Contracts;
 using TownSystem.SharedLib.Core;
-using TownSystem.FireService.Events;
 using TownSystem.SharedLib.Events;
 
 namespace TownSystem.FireService.Services;
