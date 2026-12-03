@@ -2,6 +2,8 @@
 using TownSystem.FireService.Models;
 using TownSystem.SharedLib.Contracts;
 using TownSystem.SharedLib.Core;
+using TownSystem.FireService.Events;
+using TownSystem.SharedLib.Events;
 
 namespace TownSystem.FireService.Services;
 
@@ -12,9 +14,11 @@ public sealed class FireServiceManagementService
 
     private readonly Dictionary<EntityId, FireStation> _stations = new();
     private readonly Dictionary<EntityId, RescueTeam> _teams = new();
+    private readonly IEventBus _events;
 
-    public FireServiceManagementService()
+    public FireServiceManagementService(IEventBus events)
     {
+        _events = events ?? throw new ArgumentNullException(nameof(events));
     }
 
     /// <summary>
@@ -52,6 +56,9 @@ public sealed class FireServiceManagementService
             return false;
 
         _stations.Add(station.Id, station);
+        _events.Publish(new FireServiceStateChanged(
+            FireServiceChangeKind.StationRegistered,
+            station.Id));
         return true;
     }
 
@@ -72,6 +79,9 @@ public sealed class FireServiceManagementService
             return false;
 
         station.ApplyDamage(amount);
+        _events.Publish(new FireServiceStateChanged(
+            FireServiceChangeKind.StationDamaged,
+            stationId));
         return true;
     }
 
@@ -81,6 +91,9 @@ public sealed class FireServiceManagementService
             return false;
 
         station.Repair(amount);
+        _events.Publish(new FireServiceStateChanged(
+            FireServiceChangeKind.StationRepaired,
+            stationId));
         return true;
     }
 
@@ -119,6 +132,9 @@ public sealed class FireServiceManagementService
         }
 
         team.AssignToStation(stationId);
+        _events.Publish(new FireServiceStateChanged(
+            FireServiceChangeKind.TeamAssignedToStation,
+            team.Id));
         _teams.Add(team.Id, team);
 
         return true;
@@ -161,6 +177,9 @@ public sealed class FireServiceManagementService
             return false;
 
         team.AssignToStation(targetStationId);
+        _events.Publish(new FireServiceStateChanged(
+            FireServiceChangeKind.TeamMoved,
+            team.Id));
 
         return true;
     }
@@ -201,7 +220,14 @@ public sealed class FireServiceManagementService
                 return false;
         }
 
-        return team.TryAddMember(firefighter);
+        if (!team.TryAddMember(firefighter))
+            return false;
+
+        _events.Publish(new FireServiceStateChanged(
+            FireServiceChangeKind.FirefighterAdded,
+            firefighter.Id));
+
+        return true;
     }
 
     public bool TryRemoveFirefighterFromTeam(
@@ -211,7 +237,20 @@ public sealed class FireServiceManagementService
         if (!_teams.TryGetValue(teamId, out RescueTeam? team))
             return false;
 
-        return team.TryRemoveMember(firefighterId);
+        Firefighter? firefighter = team.Members.FirstOrDefault(
+            member => member.Id == firefighterId);
+
+        if (firefighter is null ||
+            !team.TryRemoveMember(firefighterId))
+        {
+            return false;
+        }
+
+        _events.Publish(new FireServiceStateChanged(
+            FireServiceChangeKind.FirefighterRemoved,
+            firefighterId));
+
+        return true;
     }
 
     /// <summary>
@@ -229,7 +268,9 @@ public sealed class FireServiceManagementService
             // освобождаются от привязки к станции.
             team.TryUnassignFromStation();
         }
-
+        _events.Publish(new FireServiceStateChanged(
+            FireServiceChangeKind.StationRemoved,
+            stationId));
         return true;
     }
 
@@ -249,7 +290,14 @@ public sealed class FireServiceManagementService
         if (!station.IsOperational)
             return false;
 
-        return team.TryDispatch();
+        if (!team.TryDispatch())
+            return false;
+
+        _events.Publish(new FireServiceStateChanged(
+            FireServiceChangeKind.TeamDispatched,
+            teamId));
+
+        return true;
     }
     public bool SetFirefighterDuty(
     EntityId firefighterId,
@@ -262,7 +310,14 @@ public sealed class FireServiceManagementService
         if (firefighter is null)
             return false;
 
-        return firefighter.TrySetOnDuty(isOnDuty);
+        if (!firefighter.TrySetOnDuty(isOnDuty))
+            return false;
+
+        _events.Publish(new FireServiceStateChanged(
+            FireServiceChangeKind.FirefighterDutyChanged,
+            firefighterId));
+
+        return true;
     }
 
     public bool ReleaseTeam(EntityId teamId)
@@ -282,7 +337,9 @@ public sealed class FireServiceManagementService
         {
             team.TryUnassignFromStation();
         }
-
+        _events.Publish(new FireServiceStateChanged(
+            FireServiceChangeKind.TeamReturned,
+            teamId));
         return true;
     }
 
@@ -294,7 +351,14 @@ public sealed class FireServiceManagementService
         if (!team.TryUnassignFromStation())
             return false;
 
-        return _teams.Remove(teamId);
+        if (!_teams.Remove(teamId))
+            return false;
+
+        _events.Publish(new FireServiceStateChanged(
+            FireServiceChangeKind.TeamRemoved,
+            teamId));
+
+        return true;
     }
 
     /// <summary>

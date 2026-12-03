@@ -1,5 +1,6 @@
 ﻿using System.Text.Json.Nodes;
 
+using TownSystem.FireService.Events;
 using TownSystem.FireService.Models;
 using TownSystem.FireService.Services;
 using TownSystem.SharedLib.Contracts;
@@ -44,7 +45,7 @@ public sealed class FireServiceModule :
         ArgumentNullException.ThrowIfNull(world);
 
         _world = world;
-        _service = new FireServiceManagementService();
+        _service = new FireServiceManagementService(world.Events);
 
         world.RegisterService<IFireServiceManagementService>(_service);
         world.RegisterService<IFireServiceDispatchService>(this);
@@ -420,6 +421,7 @@ public sealed class FireServiceModule :
         }
 
         _nextEmergencyOrder = nextEmergencyOrder;
+        PublishStateChanged(FireServiceChangeKind.StateRestored);
     }
 
     private void HandleBuildingRemoved(BuildingRemoved building)
@@ -440,7 +442,9 @@ public sealed class FireServiceModule :
         _pendingEmergencies.Enqueue(
             emergency,
             (-emergency.Severity, _nextEmergencyOrder++));
-
+        PublishStateChanged(
+            FireServiceChangeKind.PendingEmergencyAdded,
+            emergencyId: emergency.EmergencyId);
         DispatchPendingEmergencies();
     }
 
@@ -506,6 +510,10 @@ public sealed class FireServiceModule :
                 _pendingEmergencies.Dequeue();
                 _pendingEmergencyIds.Remove(emergency.EmergencyId);
 
+                PublishStateChanged(
+                    FireServiceChangeKind.PendingEmergencyRemoved,
+                    emergencyId: emergency.EmergencyId);
+
                 continue;
             }
 
@@ -513,6 +521,15 @@ public sealed class FireServiceModule :
             _pendingEmergencyIds.Remove(emergency.EmergencyId);
 
             _emergencyTeams[emergency.EmergencyId] = selectedTeam.Id;
+
+            PublishStateChanged(
+                FireServiceChangeKind.PendingEmergencyRemoved,
+                emergencyId: emergency.EmergencyId);
+
+            PublishStateChanged(
+                FireServiceChangeKind.EmergencyAssigned,
+                selectedTeam.Id,
+                emergency.EmergencyId);
         }
     }
 
@@ -532,10 +549,22 @@ public sealed class FireServiceModule :
             return;
 
         if (_emergencyTeams.Remove(emergencyId, out EntityId teamId))
+        {
             _service.ReleaseTeam(teamId);
 
+            PublishStateChanged(
+                FireServiceChangeKind.EmergencyUnassigned,
+                teamId,
+                emergencyId);
+        }
+
         // Удаляем ожидающий вызов, если команда ещё не была назначена.
-        _pendingEmergencyIds.Remove(emergencyId);
+        if (_pendingEmergencyIds.Remove(emergencyId))
+        {
+            PublishStateChanged(
+                FireServiceChangeKind.PendingEmergencyRemoved,
+                emergencyId: emergencyId);
+        }
 
         // Освободившаяся команда может принять следующий вызов.
         DispatchPendingEmergencies();
@@ -603,5 +632,16 @@ public sealed class FireServiceModule :
         return value is null
             ? null
             : new EntityId(Guid.Parse(value));
+    }
+    private void PublishStateChanged(
+    FireServiceChangeKind changeKind,
+    EntityId? entityId = null,
+    Guid? emergencyId = null)
+    {
+        _world?.Events.Publish(
+            new FireServiceStateChanged(
+                changeKind,
+                entityId,
+                emergencyId));
     }
 }
