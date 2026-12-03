@@ -9,9 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Убрали одну точку с запятой (..\src вместо ..\..\src) -->
-    <ProjectReference Include="..\TownSystem.Education\TownSystem.Education.csproj" />
-    <ProjectReference Include="..\ui\TownSystem.UILib\TownSystem.UILib.csproj" />
+    <ProjectReference Include="..\..\src\TownSystem.Education\TownSystem.Education.csproj" />
+    <ProjectReference Include="..\TownSystem.UILib\TownSystem.UILib.csproj" />
   </ItemGroup>
 
   <ItemGroup>
