@@ -1,0 +1,162 @@
+﻿<UserControl x:Class="TownSystem.Map.UI.Views.FireServicePanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#17232B">
+
+    <UserControl.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#EDF4F5"/>
+            <Setter Property="Margin" Value="3"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="7"/>
+            <Setter Property="Margin" Value="3"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="9,6"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="Background" Value="#31564F"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style TargetType="ListBox">
+            <Setter Property="Background" Value="#202F38"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Margin" Value="3"/>
+        </Style>
+        <Style TargetType="GroupBox">
+            <Setter Property="Foreground" Value="#B8D7D1"/>
+            <Setter Property="BorderBrush" Value="#344B54"/>
+            <Setter Property="Padding" Value="7"/>
+            <Setter Property="Margin" Value="3"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="10">
+            <TextBlock Text="ПОЖАРНАЯ СЛУЖБА"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Margin="5,5,5,12"/>
+
+            <TextBlock x:Name="SelectedCellText"
+                       Text="Выбранный участок: не выбран"
+                       Foreground="#8DCDB8"/>
+
+            <GroupBox Header="Пожарные станции">
+                <StackPanel>
+                    <ListBox x:Name="StationList"
+                             Height="115"
+                             SelectionChanged="StationList_SelectionChanged"
+                             DisplayMemberPath="Name"/>
+
+                    <TextBox x:Name="StationNameInput"
+                             ToolTip="Название станции"
+                             Text="Пожарная станция"/>
+
+                    <TextBlock Text="Вместимость"/>
+                    <TextBox x:Name="StationCapacityInput" Text="20"/>
+
+                    <Button Content="Создать на выбранной клетке"
+                            Click="CreateStation_Click"/>
+
+                    <Button Content="Ремонт станции"
+                            Click="RepairStation_Click"/>
+
+                    <Button Content="Удалить станцию"
+                            Background="#773B3B"
+                            Click="RemoveStation_Click"/>
+
+                    <TextBlock x:Name="StationInfo"
+                               Text="Выбери станцию для просмотра информации"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Команды">
+                <StackPanel>
+                    <ListBox x:Name="TeamList"
+                             Height="100"
+                             SelectionChanged="TeamList_SelectionChanged"
+                             DisplayMemberPath="Name"/>
+
+                    <TextBox x:Name="TeamNameInput"
+                             Text="Пожарная команда"
+                             ToolTip="Название команды"/>
+
+                    <TextBox x:Name="LeaderNameInput"
+                             Text="Командир"
+                             ToolTip="Имя командира команды"/>
+
+                    <Button Content="Создать команду на станции"
+                            Click="CreateTeam_Click"/>
+
+                    <Button Content="Удалить команду"
+                            Click="RemoveTeam_Click"/>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Пожарные">
+                <StackPanel>
+                    <ListBox x:Name="FirefighterList"
+                             Height="100"
+                             DisplayMemberPath="Name"/>
+
+                    <TextBox x:Name="FirefighterNameInput"
+                             ToolTip="Имя пожарного"/>
+
+                    <Button Content="Добавить пожарного"
+                            Click="AddFirefighter_Click"/>
+
+                    <Button Content="Переключить дежурство"
+                            Click="ToggleDuty_Click"/>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Происшествия">
+                <StackPanel>
+                    <ListBox x:Name="IncidentList"
+                             Height="120"
+                             SelectionChanged="IncidentList_SelectionChanged"
+                             DisplayMemberPath="Name"/>
+
+                    <TextBox x:Name="IncidentNameInput"
+                             Text="Пожар"
+                             ToolTip="Название происшествия"/>
+
+                    <TextBlock Text="Тяжесть от 1 до 5"/>
+                    <ComboBox x:Name="SeverityInput"
+                              SelectedIndex="2"
+                              Margin="3"
+                              Padding="6">
+                        <ComboBoxItem Content="1"/>
+                        <ComboBoxItem Content="2"/>
+                        <ComboBoxItem Content="3"/>
+                        <ComboBoxItem Content="4"/>
+                        <ComboBoxItem Content="5"/>
+                    </ComboBox>
+
+                    <Button Content="Зарегистрировать происшествие"
+                            Click="ReportIncident_Click"/>
+
+                    <Button Content="Завершить происшествие"
+                            Click="ResolveIncident_Click"/>
+
+                    <Button Content="Отменить происшествие"
+                            Click="CancelIncident_Click"/>
+
+                    <TextBlock x:Name="IncidentInfo"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </GroupBox>
+
+            <TextBlock x:Name="StatusText"
+                       Text="Служба готова"
+                       Foreground="#8DCDB8"
+                       TextWrapping="Wrap"
+                       Margin="5,10"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

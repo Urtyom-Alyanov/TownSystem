@@ -6,7 +6,7 @@ using TownSystem.HR;
 using TownSystem.HR.UI;
 using TownSystem.Map.Services;
 using TownSystem.Map.UI;
-using TownSystem.SharedLib.Contracts; // <-- Добавь это
+using TownSystem.SharedLib.Contracts;
 using TownSystem.SharedLib.Simulation;
 using TownSystem.UILib.Modules;
 
