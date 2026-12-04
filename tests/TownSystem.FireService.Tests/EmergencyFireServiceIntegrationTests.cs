@@ -33,9 +33,10 @@ public sealed class EmergencyFireServiceIntegrationTests
             fixture.Team.Members,
             firefighter => Assert.False(firefighter.IsAvailable));
 
-        // Переводим происшествие в обработку и завершаем его.
-        Assert.True(
-            fixture.EmergencyService.StartResponse(incident.Id));
+        // Пожарная служба уже перевела происшествие в обработку.
+        Assert.Equal(
+            EmergencyStatus.InProgress,
+            incident.Status);
 
         Assert.True(
             fixture.EmergencyService.Resolve(incident.Id));
