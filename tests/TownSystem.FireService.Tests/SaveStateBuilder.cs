@@ -26,17 +26,17 @@ internal static class SaveStateBuilder
         uint capacity = 10,
         uint floors = 1,
         double wear = 0) => new()
-    {
-        ["id"] = id,
-        ["name"] = name,
-        ["x"] = x,
-        ["y"] = y,
-        ["width"] = width,
-        ["height"] = height,
-        ["capacity"] = capacity,
-        ["floors"] = floors,
-        ["wear"] = wear
-    };
+        {
+            ["id"] = id,
+            ["name"] = name,
+            ["x"] = x,
+            ["y"] = y,
+            ["width"] = width,
+            ["height"] = height,
+            ["capacity"] = capacity,
+            ["floors"] = floors,
+            ["wear"] = wear
+        };
 
     public static JsonObject Team(
         string id,
@@ -44,13 +44,13 @@ internal static class SaveStateBuilder
         string name = "Команда",
         string? stationId = null,
         string status = "Available") => new()
-    {
-        ["id"] = id,
-        ["name"] = name,
-        ["stationId"] = stationId,
-        ["status"] = status,
-        ["members"] = new JsonArray(members ?? Array.Empty<JsonObject>())
-    };
+        {
+            ["id"] = id,
+            ["name"] = name,
+            ["stationId"] = stationId,
+            ["status"] = status,
+            ["members"] = new JsonArray(members ?? Array.Empty<JsonObject>())
+        };
 
     public static JsonObject Member(
         string id,
@@ -58,13 +58,13 @@ internal static class SaveStateBuilder
         string rank = "Firefighter",
         int experienceYears = 0,
         bool isOnDuty = true) => new()
-    {
-        ["id"] = id,
-        ["name"] = name,
-        ["rank"] = rank,
-        ["experienceYears"] = experienceYears,
-        ["isOnDuty"] = isOnDuty
-    };
+        {
+            ["id"] = id,
+            ["name"] = name,
+            ["rank"] = rank,
+            ["experienceYears"] = experienceYears,
+            ["isOnDuty"] = isOnDuty
+        };
 
     public static JsonObject Assignment(string emergencyId, string teamId) => new()
     {
@@ -80,13 +80,13 @@ internal static class SaveStateBuilder
         int severity = 3,
         string? subjectId = null,
         long order = 0) => new()
-    {
-        ["emergencyId"] = emergencyId,
-        ["kind"] = kind,
-        ["x"] = x,
-        ["y"] = y,
-        ["severity"] = severity,
-        ["subjectId"] = subjectId,
-        ["order"] = order
-    };
+        {
+            ["emergencyId"] = emergencyId,
+            ["kind"] = kind,
+            ["x"] = x,
+            ["y"] = y,
+            ["severity"] = severity,
+            ["subjectId"] = subjectId,
+            ["order"] = order
+        };
 }
