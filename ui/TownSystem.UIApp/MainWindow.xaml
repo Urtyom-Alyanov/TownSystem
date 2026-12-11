@@ -1,12 +1,96 @@
 ﻿<Window x:Class="TownSystem.UIApp.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="TownSystem" Height="800" Width="1200" WindowState="Maximized">
-    <TabControl ItemsSource="{Binding Tabs}">
-        <TabControl.ItemTemplate>
-            <DataTemplate>
-                <TextBlock Text="{Binding Title}" Margin="10,5" FontSize="14"/>
-            </DataTemplate>
-        </TabControl.ItemTemplate>
-    </TabControl>
+        Title="TownSystem — Моделирование городской системы"
+        Height="820"
+        Width="1280"
+        MinHeight="600"
+        MinWidth="900"
+        WindowState="Maximized">
+    <Window.InputBindings>
+        <KeyBinding Key="N" Modifiers="Control" Command="{Binding NewWorldCommand}" />
+        <KeyBinding Key="O" Modifiers="Control" Command="{Binding LoadCommand}" />
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding SaveCommand}" />
+        <KeyBinding Key="S" Modifiers="Control+Shift" Command="{Binding SaveAsCommand}" />
+    </Window.InputBindings>
+
+    <DockPanel LastChildFill="True">
+        <!-- Верхнее меню -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_Файл">
+                <MenuItem Header="_Новый мир..." InputGestureText="Ctrl+N" Command="{Binding NewWorldCommand}" />
+                <Separator />
+                <MenuItem Header="_Загрузить..." InputGestureText="Ctrl+O" Command="{Binding LoadCommand}" />
+                <MenuItem Header="_Сохранить" InputGestureText="Ctrl+S" Command="{Binding SaveCommand}" />
+                <MenuItem Header="Сохранить _как..." InputGestureText="Ctrl+Shift+S" Command="{Binding SaveAsCommand}" />
+                <Separator />
+                <MenuItem Header="_Выход" Command="{Binding ExitCommand}" />
+            </MenuItem>
+            <MenuItem Header="_Симуляция">
+                <MenuItem Header="{Binding StartPauseButtonText}" Command="{Binding StartPauseCommand}" />
+                <MenuItem Header="_Один шаг" Command="{Binding StepCommand}" />
+            </MenuItem>
+            <MenuItem Header="_Справка">
+                <MenuItem Header="_О приложении..." Command="{Binding ShowAboutCommand}" />
+            </MenuItem>
+        </Menu>
+
+        <!-- Панель управления симуляцией и файлами -->
+        <ToolBarTray DockPanel.Dock="Top">
+            <ToolBar>
+                <Button Content="Новый мир" Command="{Binding NewWorldCommand}" Padding="8,4" />
+                <Button Content="Загрузить" Command="{Binding LoadCommand}" Padding="8,4" />
+                <Button Content="Сохранить" Command="{Binding SaveCommand}" Padding="8,4" />
+                <Separator />
+                <Button Content="{Binding StartPauseButtonText}" Command="{Binding StartPauseCommand}" FontWeight="SemiBold" Padding="12,4" />
+                <Button Content="Шаг" Command="{Binding StepCommand}" Padding="8,4" />
+                <Separator />
+                <TextBlock Text="Скорость (x):" VerticalAlignment="Center" Margin="6,0,4,0" />
+                <ComboBox ItemsSource="{Binding AvailableSpeeds}"
+                          SelectedItem="{Binding SelectedSpeed}"
+                          Width="72"
+                          VerticalAlignment="Center" />
+                <Separator />
+                <TextBlock Text="Время:" VerticalAlignment="Center" Margin="6,0,4,0" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding SimulationTimeText}" VerticalAlignment="Center" Margin="0,0,8,0" FontFamily="Consolas" FontSize="13" />
+            </ToolBar>
+        </ToolBarTray>
+
+        <!-- Строка состояния -->
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock Text="{Binding StatusMessage}" />
+            </StatusBarItem>
+            <Separator />
+            <StatusBarItem>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Статус: " FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding SimulationStateText}" />
+                </StackPanel>
+            </StatusBarItem>
+            <Separator />
+            <StatusBarItem>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Модулей: " FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding ModuleCount}" />
+                </StackPanel>
+            </StatusBarItem>
+            <Separator />
+            <StatusBarItem HorizontalAlignment="Right">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Файл: " FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding CurrentSaveFileName}" />
+                </StackPanel>
+            </StatusBarItem>
+        </StatusBar>
+
+        <!-- Основная область: вкладки модулей -->
+        <TabControl ItemsSource="{Binding Tabs}" SelectedItem="{Binding SelectedTab}">
+            <TabControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Title}" Margin="10,5" FontSize="14" />
+                </DataTemplate>
+            </TabControl.ItemTemplate>
+        </TabControl>
+    </DockPanel>
 </Window>

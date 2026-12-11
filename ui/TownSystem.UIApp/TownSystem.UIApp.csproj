@@ -1,20 +1,29 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-    <PropertyGroup>
-        <OutputType>WinExe</OutputType>
-        <TargetFramework>net10.0-windows</TargetFramework>
-        <Nullable>enable</Nullable>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <UseWPF>true</UseWPF>
-    </PropertyGroup>
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
 
-    <ItemGroup>
-      <ProjectReference Include="..\..\src\TownSystem.Map\TownSystem.Map.csproj" />
-      <ProjectReference Include="..\TownSystem.Education.UI\TownSystem.Education.UI.csproj" />
-      <ProjectReference Include="..\..\src\TownSystem.Education\TownSystem.Education.csproj" />
-      <ProjectReference Include="..\TownSystem.HR.UI\TownSystem.HR.UI.csproj" />
-      <ProjectReference Include="..\..\src\TownSystem.HR\TownSystem.HR.csproj" />
-      <ProjectReference Include="..\TownSystem.Map.UI\TownSystem.Map.UI.csproj" />
-    </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\TownSystem.Education\TownSystem.Education.csproj" />
+    <ProjectReference Include="..\..\src\TownSystem.FireService\TownSystem.FireService.csproj" />
+    <ProjectReference Include="..\..\src\TownSystem.HR\TownSystem.HR.csproj" />
+    <ProjectReference Include="..\..\src\TownSystem.Map\TownSystem.Map.csproj" />
+    <ProjectReference Include="..\..\src\TownSystem.Population\TownSystem.Population.csproj" />
+    <ProjectReference Include="..\..\src\TownSystem.Residential\TownSystem.Residential.csproj" />
+    <ProjectReference Include="..\..\src\TownSystem.Roads\TownSystem.Roads.csproj" />
+    <ProjectReference Include="..\..\src\TownSystem.SharedLib\TownSystem.SharedLib.csproj" />
+    <ProjectReference Include="..\TownSystem.Education.UI\TownSystem.Education.UI.csproj" />
+    <ProjectReference Include="..\TownSystem.HR.UI\TownSystem.HR.UI.csproj" />
+    <ProjectReference Include="..\TownSystem.Map.UI\TownSystem.Map.UI.csproj" />
+    <ProjectReference Include="..\TownSystem.Population.UI\TownSystem.Population.UI.csproj" />
+    <ProjectReference Include="..\TownSystem.Residential.UI\TownSystem.Residential.UI.csproj" />
+    <ProjectReference Include="..\TownSystem.Roads.UI\TownSystem.Roads.UI.csproj" />
+    <ProjectReference Include="..\TownSystem.UILib\TownSystem.UILib.csproj" />
+  </ItemGroup>
 
 </Project>

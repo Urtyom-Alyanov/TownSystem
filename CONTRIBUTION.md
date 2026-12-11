@@ -23,7 +23,7 @@
 | Контракт (`SharedLib.Contracts`) | Реализация | `Order` | UI-модуль |
 |---|---|---|---|
 | `IMapService` | `TownSystem.Map` (`MapModule`) | `-100` | `TownSystem.Map.UI` (`MapUi`) |
-| `IRoadNetwork` | *(пока не реализован)* | `-90` (план) | — |
+| `IRoadNetwork` | `TownSystem.Roads` (`RoadsModule`) | `-90` | `TownSystem.Roads.UI` (`RoadsUi`) |
 | `IBuildingRegistry` | `TownSystem.Residential` (`ResidentialModule`) | `-50` | `TownSystem.Residential.UI` (`ResidentialUi`) |
 | `IPopulationService` | `TownSystem.Population` (`PopulationModule`) | `-48` | `TownSystem.Population.UI` (`PopulationUi`) |
 | `IEmergencyManagementService` | `TownSystem.SharedLib` (`EmergencyModule`) | `0` | — |
