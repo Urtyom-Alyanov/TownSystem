@@ -2,8 +2,8 @@ using TownSystem.Residential;
 using TownSystem.SharedLib.Contracts;
 using TownSystem.SharedLib.Core;
 using TownSystem.SharedLib.Events;
-using TownSystem.SharedLib.Simulation;
 using TownSystem.SharedLib.Persistence;
+using TownSystem.SharedLib.Simulation;
 
 namespace TownSystem.Residential.Tests;
 
@@ -19,6 +19,9 @@ public class ResidentialModuleTests
         public bool IsBuildable(uint x, uint y) => true;
         public SharedLib.Contracts.ResourceDeposit? GetDeposit(uint x, uint y) => null;
         public double Extract(uint x, uint y, double amount) => 0;
+        public bool CanPlaceArea(uint x, uint y, uint width, uint height, PlacementKind kind) => width > 0 && height > 0 && x + width <= Width && y + height <= Height;
+        public bool TryOccupyArea(uint x, uint y, uint width, uint height, PlacementKind kind) => CanPlaceArea(x, y, width, height, kind);
+        public void ReleaseArea(uint x, uint y, uint width, uint height) { }
     }
 
     private class TestWorld : IWorld

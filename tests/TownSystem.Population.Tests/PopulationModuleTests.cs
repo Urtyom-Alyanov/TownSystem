@@ -1,10 +1,11 @@
 using System.Text.Json.Nodes;
+
 using TownSystem.Population;
 using TownSystem.SharedLib.Contracts;
 using TownSystem.SharedLib.Core;
 using TownSystem.SharedLib.Events;
-using TownSystem.SharedLib.Simulation;
 using TownSystem.SharedLib.Persistence;
+using TownSystem.SharedLib.Simulation;
 
 namespace TownSystem.Population.Tests;
 

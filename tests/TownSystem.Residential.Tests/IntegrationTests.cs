@@ -25,6 +25,9 @@ public class IntegrationTests
         public TerrainType GetTerrain(uint x, uint y) => TerrainType.Plain;
         public SharedLib.Contracts.ResourceDeposit? GetDeposit(uint x, uint y) => null;
         public double Extract(uint x, uint y, double amount) => 0;
+        public bool CanPlaceArea(uint x, uint y, uint width, uint height, PlacementKind kind) => width > 0 && height > 0 && x + width <= Width && y + height <= Height;
+        public bool TryOccupyArea(uint x, uint y, uint width, uint height, PlacementKind kind) => CanPlaceArea(x, y, width, height, kind);
+        public void ReleaseArea(uint x, uint y, uint width, uint height) { }
     }
 
     private class ForeignNonResidentialBuilding : IBuilding

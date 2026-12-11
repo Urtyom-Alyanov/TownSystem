@@ -1,6 +1,6 @@
 using TownSystem.Population;
-using TownSystem.SharedLib.Core;
 using TownSystem.SharedLib.Contracts;
+using TownSystem.SharedLib.Core;
 
 namespace TownSystem.Population.Tests;
 

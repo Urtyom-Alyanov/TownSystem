@@ -54,6 +54,20 @@ public class ResidentialBuildingRegistryTests
         {
             return IsBuildableFilter?.Invoke(x, y) ?? true;
         }
+
+        public bool CanPlaceArea(uint x, uint y, uint width, uint height, PlacementKind kind)
+        {
+            return width > 0 && height > 0 && x + width <= Width && y + height <= Height;
+        }
+
+        public bool TryOccupyArea(uint x, uint y, uint width, uint height, PlacementKind kind)
+        {
+            return CanPlaceArea(x, y, width, height, kind);
+        }
+
+        public void ReleaseArea(uint x, uint y, uint width, uint height)
+        {
+        }
     }
 
     private class MockEventBus : IEventBus
@@ -171,7 +185,7 @@ public class ResidentialBuildingRegistryTests
         var eventBus = new MockEventBus();
         var mapService = new MockMapService();
         var registry = new ResidentialBuildingRegistry(eventBus, mapService);
-        
+
         // Позиция за границей карты (100x100)
         var building = CreateTestBuilding(position: new Position(99, 99), footprint: new Footprint(2, 2));
 
