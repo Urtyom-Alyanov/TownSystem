@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\src\TownSystem.SharedLib\TownSystem.SharedLib.csproj" />
+    <ProjectReference Include="..\TownSystem.SharedLib\TownSystem.SharedLib.csproj" />
   </ItemGroup>
 
 </Project>
