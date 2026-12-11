@@ -1,0 +1,41 @@
+<Window x:Class="TownSystem.UIApp.Windows.NewWorldWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Новый мир"
+        Height="250"
+        Width="360"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="140" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="Параметры генерации карты" Style="{StaticResource Text.Header}" />
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Seed генератора:" VerticalAlignment="Center" Margin="0,0,0,8" />
+        <TextBox x:Name="SeedTextBox" Grid.Row="1" Grid.Column="1" Text="42" Margin="0,0,0,8" />
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Ширина (10–500):" VerticalAlignment="Center" Margin="0,0,0,8" />
+        <TextBox x:Name="WidthTextBox" Grid.Row="2" Grid.Column="1" Text="100" Margin="0,0,0,8" />
+
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Высота (10–500):" VerticalAlignment="Center" Margin="0,0,0,8" />
+        <TextBox x:Name="HeightTextBox" Grid.Row="3" Grid.Column="1" Text="100" Margin="0,0,0,8" />
+
+        <TextBlock x:Name="ErrorText" Grid.Row="4" Grid.ColumnSpan="2" Foreground="Firebrick" TextWrapping="Wrap" />
+
+        <StackPanel Grid.Row="5" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Создать" Width="90" IsDefault="True" Click="OnCreateClick" Margin="0,0,8,0" Padding="8,4" />
+            <Button Content="Отмена" Width="90" IsCancel="True" Padding="8,4" />
+        </StackPanel>
+    </Grid>
+</Window>

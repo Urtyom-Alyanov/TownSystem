@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\TownSystem.Roads\TownSystem.Roads.csproj" />
+    <ProjectReference Include="..\..\src\TownSystem.SharedLib\TownSystem.SharedLib.csproj" />
+    <ProjectReference Include="..\TownSystem.UILib\TownSystem.UILib.csproj" />
+  </ItemGroup>
+
+</Project>
