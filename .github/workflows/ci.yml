@@ -21,9 +21,6 @@ jobs:
 
       - name: Restore
         run: dotnet restore TownSystem.slnx
-        
-      - name: Code Style check
-        run: dotnet format --verify-no-changes --no-restore
 
       - name: Build
         run: dotnet build TownSystem.slnx --configuration Release --no-restore
@@ -35,13 +32,25 @@ jobs:
             --collect:"XPlat Code Coverage" `
             --results-directory ./TestResults
 
-          $coverageFile = Get-ChildItem -Path ./TestResults -Recurse -Filter "coverage.cobertura.xml" | Select-Object -First 1
-          if (-not $coverageFile) {
+          $reports = Get-ChildItem -Path ./TestResults -Recurse -Filter "coverage.cobertura.xml"
+          if (-not $reports) {
             Write-Error "coverage.cobertura.xml not found"
             exit 1
           }
+          Write-Host "Coverage reports found: $($reports.Count)"
 
-          [xml]$xml = Get-Content $coverageFile.FullName
+          # Каждый тестовый проект пишет свой отчёт —
+          # объединяем их и замеряем общее покрытие решения.
+          dotnet tool update -g dotnet-reportgenerator-globaltool
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          $env:PATH += ";$env:USERPROFILE\.dotnet\tools"
+          reportgenerator `
+            -reports:"./TestResults/**/coverage.cobertura.xml" `
+            -targetdir:"./CoverageMerged" `
+            -reporttypes:Cobertura
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+          [xml]$xml = Get-Content "./CoverageMerged/Cobertura.xml"
           $lineRate = [double]$xml.coverage.'line-rate'
           $percent = [math]::Round($lineRate * 100, 2)
           Write-Host "Line coverage: $percent%"
@@ -49,4 +58,6 @@ jobs:
             Write-Error "Coverage $percent% is below 70%"
             exit 1
           }
-               
+
+      - name: Code Style check
+        run: dotnet format --verify-no-changes --no-restore

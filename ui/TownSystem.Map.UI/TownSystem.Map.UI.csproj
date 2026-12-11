@@ -10,11 +10,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\TownSystem.Map\TownSystem.Map.csproj" />
+    <ProjectReference Include="..\..\src\TownSystem.FireService\TownSystem.FireService.csproj" />
     <ProjectReference Include="..\TownSystem.UILib\TownSystem.UILib.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Views\" />
   </ItemGroup>
 
 </Project>
