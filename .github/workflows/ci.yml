@@ -14,6 +14,64 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check project structure
+        shell: pwsh
+        run: |
+          $errors = @()
+
+          [xml]$slnx = Get-Content "./TownSystem.slnx"
+          foreach ($folder in $slnx.Solution.Folder) {
+            $folderName = $folder.Name.Trim("/")
+            foreach ($project in $folder.Project) {
+              $relPath = $project.Path -replace "\\", "/"
+              if ($relPath -notmatch "^(src|tests|ui)/") {
+                $errors += "Project '$relPath' in TownSystem.slnx must be located under src/, tests/, or ui/."
+              }
+              elseif ($folderName -and -not $relPath.StartsWith("$folderName/")) {
+                $errors += "Project '$relPath' is inside solution folder '/$folderName/' but its physical path does not match."
+              }
+
+              if (-not (Test-Path $relPath)) {
+                $errors += "Project '$relPath' listed in TownSystem.slnx does not exist on disk."
+              }
+            }
+          }
+
+          foreach ($project in $slnx.Solution.Project) {
+            $relPath = $project.Path -replace "\\", "/"
+            $errors += "Project '$relPath' in TownSystem.slnx must be placed inside a /src/, /tests/, or /ui/ folder."
+          }
+
+          $allCsproj = Get-ChildItem -Path . -Recurse -Filter "*.csproj" |
+            Where-Object { $_.FullName -notmatch "[\\/](bin|obj|\.git)[\\/]" }
+
+          foreach ($csproj in $allCsproj) {
+            $relCsproj = [System.IO.Path]::GetRelativePath($PWD.Path, $csproj.FullName) -replace "\\", "/"
+            if ($relCsproj -notmatch "^(src|tests|ui)/") {
+              $errors += "Project file '$relCsproj' must be located under src/, tests/, or ui/ (not in repository root)."
+            }
+
+            [xml]$projXml = Get-Content $csproj.FullName
+            foreach ($ref in $projXml.SelectNodes("//ProjectReference")) {
+              $include = $ref.GetAttribute("Include")
+              if ($include) {
+                $resolved = Join-Path $csproj.DirectoryName ($include -replace "\\", [System.IO.Path]::DirectorySeparatorChar)
+                if (-not (Test-Path $resolved)) {
+                  $errors += "Broken ProjectReference '$include' in '$relCsproj'."
+                }
+              }
+            }
+          }
+
+          if ($errors.Count -gt 0) {
+            foreach ($err in $errors) {
+              Write-Error $err
+            }
+            exit 1
+          }
+
+          Write-Host "Project structure and references look valid."
+
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
